@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sora, restaurant japonais minimaliste à La Manouba. Découvrez nos sushis, ramens, gyozas et desserts maison, et réservez votre table en ligne.">
+  <title>Sora | Restaurant japonais — La Manouba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Lien d'évitement pour l'accessibilité au clavier -->
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- ==================== EN-TÊTE & NAVIGATION ==================== -->
+  <header class="entete" id="haut">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="#accueil">Sora<span class="logo-point">.</span></a>
+
+      <!-- Bouton hamburger affiché uniquement sur mobile -->
+      <button
+        type="button"
+        class="bouton-menu"
+        id="bouton-menu"
+        aria-expanded="false"
+        aria-controls="navigation-principale"
+        aria-label="Ouvrir le menu de navigation">
+        <span class="barre-menu" aria-hidden="true"></span>
+        <span class="barre-menu" aria-hidden="true"></span>
+        <span class="barre-menu" aria-hidden="true"></span>
+      </button>
+
+      <nav class="navigation" id="navigation-principale" aria-label="Navigation principale">
+        <ul class="liste-nav">
+          <li><a class="lien-nav est-actif" href="#accueil">Accueil</a></li>
+          <li><a class="lien-nav" href="#carte">Carte</a></li>
+          <li><a class="lien-nav" href="#a-propos">À propos</a></li>
+          <li><a class="lien-nav" href="#reservation">Réservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main id="contenu-principal">
+
+    <!-- 1. ACCUEIL -->
+    <section class="section-hero" id="accueil" aria-labelledby="titre-principal">
+      <div class="conteneur hero-grille">
+        <div class="hero-texte">
+          <p class="surtitre">Cuisine japonaise • La Manouba</p>
+          <h1 id="titre-principal">La simplicité du Japon, dans chaque assiette.</h1>
+          <p class="hero-description">
+            Ramen mijotés, sushis préparés à la commande et desserts délicats :
+            Sora vous accueille dans un cadre calme et épuré.
+          </p>
+          <div class="hero-actions">
+            <a class="bouton bouton-principal" href="#reservation">Réserver une table</a>
+            <a class="bouton bouton-secondaire" href="#carte">Voir la carte</a>
+          </div>
+        </div>
+
+        <figure class="hero-image">
+          <img
+            src="images/hero-table1.jpeg"
+            alt="Assortiment de plats japonais servis sur une table minimaliste"
+            width="800"
+            height="600">
+          <figcaption class="legende-image">Cuisine préparée chaque jour à la commande</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. CARTE DES PLATS -->
+    <section class="section-carte" id="carte" aria-labelledby="titre-carte">
+      <div class="conteneur">
+        <header class="entete-section">
+          <p class="surtitre">La carte</p>
+          <h2 id="titre-carte">Nos plats</h2>
+          <p class="description-section">
+            Une sélection courte de classiques japonais, servie midi et soir.
+          </p>
+        </header>
+
+        <!-- Filtres par catégorie gérés en JavaScript -->
+        <div class="filtres" role="group" aria-label="Filtrer les plats par catégorie">
+          <button type="button" class="bouton-filtre est-actif" data-filtre="tous" aria-pressed="true">Tous</button>
+          <button type="button" class="bouton-filtre" data-filtre="entrees" aria-pressed="false">Entrées</button>
+          <button type="button" class="bouton-filtre" data-filtre="plats" aria-pressed="false">Plats</button>
+          <button type="button" class="bouton-filtre" data-filtre="desserts" aria-pressed="false">Desserts</button>
+        </div>
+
+        <p class="compteur-plats" id="compteur-plats" aria-live="polite">8 plats affichés</p>
+
+        <!-- Grille responsive de cartes de plats -->
+        <div class="grille-plats" id="grille-plats">
+
+          <article class="plat-carte" data-categorie="entrees">
+            <div class="plat-media">
+              <img
+                src="images/gyoza.jpeg"
+                alt="Gyoza au poulet grillés servis avec leur sauce soja"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Gyoza au poulet</h3>
+                <span class="plat-prix">14 DT</span>
+              </div>
+              <p>Six raviolis japonais grillés à la poêle, farce au poulet, gingembre et ciboule, sauce soja vinaigrée.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="entrees">
+            <div class="plat-media">
+              <img
+                src="images/edamame.jpeg"
+                alt="Bol d'edamame vapeur parsemé de fleur de sel"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Edamame au sel de mer</h3>
+                <span class="plat-prix">10 DT</span>
+              </div>
+              <p>Fèves de soja cuites à la vapeur et légèrement salées à la fleur de sel. Idéal à partager.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="plats">
+            <div class="plat-media">
+              <img
+                src="images/ramen-tonkotsu.jpeg"
+                alt="Bol de ramen tonkotsu fumant avec nouilles, œuf mollet et ciboule"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Ramen Tonkotsu</h3>
+                <span class="plat-prix">28 DT</span>
+              </div>
+              <p>Bouillon onctueux mijoté, nouilles fraîches, œuf mollet mariné, champignons noirs et ciboule.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="plats">
+            <div class="plat-media">
+              <img
+                src="images/sushi-saumon.jpeg"
+                alt="Assiette de sushis nigiri au saumon frais"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Sushi saumon (Nigiri)</h3>
+                <span class="plat-prix">26 DT</span>
+              </div>
+              <p>Huit pièces de riz vinaigré tiède garnies de fines tranches de saumon frais, servies avec gingembre.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="plats">
+            <div class="plat-media">
+              <img
+                src="images/maki-avocat.jpeg"
+                alt="Rouleaux de maki saumon et avocat coupés en tranches"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Maki saumon avocat</h3>
+                <span class="plat-prix">24 DT</span>
+              </div>
+              <p>Huit makis roulés dans une feuille d’algue nori croustillante, saumon frais, avocat mûr et sésame.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="plats">
+            <div class="plat-media">
+              <img
+                src="images/katsu-curry.jpeg"
+                alt="Assiette de chicken katsu curry avec riz blanc japonais"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Chicken Katsu Curry</h3>
+                <span class="plat-prix">27 DT</span>
+              </div>
+              <p>Poulet pané au panko croustillant, sauce curry japonaise douce et bol de riz rond vapeur.</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="desserts">
+            <div class="plat-media">
+              <img
+                src="images/mochi.jpeg"
+                alt="Assortiment de mochis glacés japonais aux parfums variés"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Mochi glacé</h3>
+                <span class="plat-prix">12 DT</span>
+              </div>
+              <p>Deux bouchées de pâte de riz gluant garnies de glace artisanale (matcha, mangue ou sésame noir).</p>
+            </div>
+          </article>
+
+          <article class="plat-carte" data-categorie="desserts">
+            <div class="plat-media">
+              <img
+                src="images/dorayaki.jpeg"
+                alt="Dorayaki japonais fourrés à la pâte de haricots rouges sucrée"
+                width="800"
+                height="600"
+                loading="lazy">
+            </div>
+            <div class="plat-contenu">
+              <div class="plat-entete">
+                <h3>Dorayaki aux haricots rouges</h3>
+                <span class="plat-prix">11 DT</span>
+              </div>
+              <p>Deux pancakes japonais moelleux au miel, garnis de pâte de haricots rouges sucrée (anko).</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. À PROPOS -->
+    <section class="section-apropos" id="a-propos" aria-labelledby="titre-apropos">
+      <div class="conteneur apropos-grille">
+        <figure class="apropos-image">
+          <img
+            src="images/salle-restaurant.jpeg"
+            alt="Intérieur minimaliste du restaurant Sora avec tables en bois clair et lumière douce"
+            width="800"
+            height="600"
+            loading="lazy">
+        </figure>
+
+        <div class="apropos-texte">
+          <p class="surtitre">À propos</p>
+          <h2 id="titre-apropos">Une table calme et soignée</h2>
+          <p>
+            Inspiré des petits comptoirs de quartier au Japon, <strong>Sora</strong>
+            (« ciel » en japonais) privilégie l’essentiel : des ingrédients frais,
+            une cuisson précise et une salle apaisante.
+          </p>
+          <p>
+            Nous préparons nos bouillons, nos sauces et notre riz assaisonné chaque matin
+            afin d’offrir une cuisine simple, équilibrée et accessible à La Manouba.
+          </p>
+
+          <ul class="liste-points">
+            <li><strong>Riz &amp; poissons</strong> sélectionnés et travaillés chaque jour.</li>
+            <li><strong>Atmosphère</strong> sobre en bois clair, sans superflu.</li>
+            <li><strong>Sur place</strong> ou à emporter, du mardi au dimanche.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RÉSERVATION & CONTACT -->
+    <section class="section-reservation" id="reservation" aria-labelledby="titre-reservation">
+      <div class="conteneur reservation-grille">
+        <div class="reservation-infos">
+          <p class="surtitre">Réservation &amp; contact</p>
+          <h2 id="titre-reservation">Réserver une table</h2>
+          <p class="description-section">
+            Indiquez la date et le nombre de personnes souhaités.
+            Nous vous recontactons pour confirmer votre table.
+          </p>
+
+          <dl class="infos-liste">
+            <div>
+              <dt>Adresse</dt>
+              <dd>22 Avenue de l’Indépendance, 2010 La Manouba</dd>
+            </div>
+            <div>
+              <dt>Téléphone</dt>
+              <dd><a href="tel:+21671604820">+216 71 604 820</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href="mailto:contact@sora-restaurant.tn">contact@sora-restaurant.tn</a></dd>
+            </div>
+            <div>
+              <dt>Horaires</dt>
+              <dd>Mardi – Dimanche : 12h00–15h00 &amp; 19h00–23h00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="formulaire" id="formulaire-reservation" novalidate aria-describedby="consigne-form">
+          <p class="consigne-form" id="consigne-form">Les champs marqués d’un * sont obligatoires.</p>
+
+          <div class="champ">
+            <label for="nom">Nom complet *</label>
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              placeholder="Ex. Amine Ben Ali"
+              autocomplete="name"
+              required
+              aria-describedby="erreur-nom">
+            <p class="message-erreur" id="erreur-nom" role="alert"></p>
+          </div>
+
+          <div class="ligne-champs">
+            <div class="champ">
+              <label for="date">Date *</label>
+              <input
+                type="date"
+                id="date"
+                name="date"
+                required
+                aria-describedby="erreur-date">
+              <p class="message-erreur" id="erreur-date" role="alert"></p>
+            </div>
+
+            <div class="champ">
+              <label for="heure">Heure *</label>
+              <select id="heure" name="heure" required aria-describedby="erreur-heure">
+                <option value="">Choisir</option>
+                <option value="12:30">12h30</option>
+                <option value="13:00">13h00</option>
+                <option value="13:30">13h30</option>
+                <option value="19:30">19h30</option>
+                <option value="20:00">20h00</option>
+                <option value="20:30">20h30</option>
+                <option value="21:30">21h30</option>
+              </select>
+              <p class="message-erreur" id="erreur-heure" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="ligne-champs">
+            <div class="champ">
+              <label for="personnes">Nombre de personnes *</label>
+              <input
+                type="number"
+                id="personnes"
+                name="personnes"
+                min="1"
+                max="12"
+                step="1"
+                value="2"
+                required
+                aria-describedby="erreur-personnes">
+              <p class="message-erreur" id="erreur-personnes" role="alert"></p>
+            </div>
+
+            <div class="champ">
+              <label for="telephone">Téléphone (optionnel)</label>
+              <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                placeholder="Ex. 22 123 456"
+                autocomplete="tel"
+                aria-describedby="erreur-telephone">
+              <p class="message-erreur" id="erreur-telephone" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="message">Note (optionnel)</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              placeholder="Allergie, préférence de table..."></textarea>
+          </div>
+
+          <button type="submit" class="bouton bouton-principal bouton-large">Envoyer la demande</button>
+
+          <div class="message-confirmation est-masque" id="message-confirmation" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-grille">
+      <div>
+        <a class="logo logo-clair" href="#accueil">Sora<span class="logo-point">.</span></a>
+        <p class="pied-texte">Cuisine japonaise simple et fraîche à La Manouba.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-titre">Horaires</h2>
+        <ul class="pied-liste">
+          <li>Mardi – Vendredi : <time datetime="12:00">12h00</time>–<time datetime="15:00">15h00</time> / <time datetime="19:00">19h00</time>–<time datetime="23:00">23h00</time></li>
+          <li>Samedi – Dimanche : <time datetime="12:00">12h00</time>–<time datetime="23:30">23h30</time></li>
+          <li>Lundi : Fermé</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-titre">Coordonnées</h2>
+        <address class="pied-adresse">
+          22 Avenue de l’Indépendance<br>
+          2010 La Manouba, Tunisie<br>
+          <a href="tel:+21671604820">+216 71 604 820</a><br>
+          <a href="mailto:contact@sora-restaurant.tn">contact@sora-restaurant.tn</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="pied-bas">
+      <div class="conteneur pied-bas-interne">
+        <p>&copy; <span id="annee-courante">2026</span> Sora — Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

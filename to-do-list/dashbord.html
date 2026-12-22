@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanTask | My workspace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="app-page">
+  <header class="main-header app-header">
+    <a class="logo" href="dashbord.html">PlanTask<span>.</span></a>
+    <div class="header-right">
+      <span class="header-note">Your personal workspace</span>
+      <button id="logoutBtn" class="text-button" type="button">Change profile</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="welcome" type="button">⌂ <span>Welcome</span></button>
+        <button class="nav-btn" data-view="dashboard" type="button">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-view="tasks" type="button">☷ <span>All tasks</span></button>
+      </nav>
+
+      <div class="sidebar-heading">
+        <p class="sidebar-label">CATEGORIES</p>
+        <button id="addCategoryBtn" class="icon-button" type="button" aria-label="Add category" title="Add category">+</button>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+      <p class="sidebar-help">Choose a category to see its tasks.</p>
+    </aside>
+
+    <main class="main-content">
+      <section id="welcomeSection" class="content-section">
+        <p class="eyebrow">YOUR SPACE, YOUR PACE</p>
+        <h1 id="welcomeMessage">Welcome!</h1>
+        <p class="section-lead">Your new tasks start here. A clear plan can make your day feel easier.</p>
+        <div class="welcome-actions">
+          <button class="button button-primary" type="button" data-go="tasks">Go to my tasks →</button>
+          <button class="button button-light" type="button" data-go="dashboard">View dashboard</button>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <div><strong>A small tip</strong><p>Break a big goal into smaller tasks and focus on one step at a time.</p></div>
+        </div>
+      </section>
+
+      <section id="dashboardSection" class="content-section hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR OVERVIEW</p><h1>Dashboard</h1><p class="section-lead">See how your tasks are progressing.</p></div>
+          <button class="button button-primary" type="button" data-go="tasks">+ Add a task</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">☷</span><p class="stat-label">Total tasks</p><p id="totalTasks" class="stat-number">0</p></article>
+          <article class="stat-card"><span class="stat-icon">○</span><p class="stat-label">Remaining</p><p id="remainingTasks" class="stat-number">0</p></article>
+          <article class="stat-card"><span class="stat-icon">✓</span><p class="stat-label">Completed</p><p id="completedTasks" class="stat-number">0</p></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><p class="stat-label">Progress</p><p id="progressNumber" class="stat-number">0%</p></article>
+        </div>
+        <article class="progress-card">
+          <div class="progress-heading"><div><h2>Overall progress</h2><p class="muted">Every completed task is a step forward.</p></div><strong id="progressText">0%</strong></div>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        </article>
+        <article class="recent-card">
+          <div class="section-heading compact"><div><h2>Recent tasks</h2><p class="muted">Your latest additions</p></div><button class="text-button" type="button" data-go="tasks">See all</button></div>
+          <div id="recentTasks" class="recent-list"></div>
+        </article>
+        <article class="category-progress-card">
+          <h2>Tasks by category</h2>
+          <div id="categoryStats" class="category-stats"></div>
+        </article>
+      </section>
+
+      <section id="tasksSection" class="content-section hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">STAY ORGANIZED</p><h1 id="tasksHeading">My tasks</h1><p class="section-lead">Your new tasks start here. Click on Add Task to get started.</p></div>
+          <button id="addTaskBtn" class="button button-primary" type="button">+ Add task</button>
+        </div>
+
+        <form id="taskForm" class="task-form hidden">
+          <div class="form-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="taskFormTitle">Create a task</h2></div><button id="closeTaskFormBtn" class="icon-button" type="button" aria-label="Close form">×</button></div>
+          <div class="form-group"><label for="taskTitle">Task title *</label><input id="taskTitle" type="text" placeholder="What do you need to do?" required maxlength="100"></div>
+          <div class="form-group"><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" placeholder="Add a few details (optional)"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label for="taskCategory">Category</label><select id="taskCategory"></select></div>
+            <div class="form-group"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></div>
+            <div class="form-group"><label for="taskDate">Due date</label><input id="taskDate" type="date"></div>
+          </div>
+          <div class="form-actions">
+            <button id="saveTaskBtn" class="button button-primary" type="submit">Save task</button>
+            <button id="cancelTaskBtn" class="button button-light" type="button">Cancel</button>
+            <button id="deleteTaskBtn" class="button button-danger hidden" type="button">Delete task</button>
+          </div>
+          <p id="taskFormMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <div class="task-controls">
+          <div class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..." aria-label="Search tasks"></div>
+          <select id="taskFilter" aria-label="Filter tasks"><option value="all">All statuses</option><option value="active">Active</option><option value="completed">Completed</option></select>
+          <select id="priorityFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="High">High priority</option><option value="Medium">Medium priority</option><option value="Low">Low priority</option></select>
+        </div>
+        <div class="task-list-heading"><h2 id="taskListTitle">All tasks</h2><span id="taskCount" class="muted">0 tasks</span></div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

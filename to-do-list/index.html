@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlanTask | Welcome</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="welcome-page">
+  <header class="main-header">
+    <a class="logo" href="index.html">PlanTask<span>.</span></a>
+    <span class="header-note">Make every day count</span>
+  </header>
+
+  <main class="welcome-layout">
+    <section class="welcome-intro">
+      <p class="eyebrow">YOUR PERSONAL ORGANIZER</p>
+      <h1>Plan your day.<br><span>Find your focus.</span></h1>
+      <p>PlanTask helps you organize your personal, education and work tasks in one calm, simple space.</p>
+      <div class="welcome-points">
+        <span>✓ Organize your tasks</span>
+        <span>✓ Follow your progress</span>
+        <span>✓ Keep everything in one place</span>
+      </div>
+    </section>
+
+    <section class="welcome-card">
+      <p class="eyebrow">LET'S GET STARTED</p>
+      <h2>Hello, welcome to PlanTask!</h2>
+      <p class="muted">Enter your first name to personalize your workspace. Last name and email are optional.</p>
+
+      <form id="userForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First name *</label>
+            <input type="text" id="firstName" placeholder="Your first name" required autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" placeholder="Your last name" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="name@example.com" autocomplete="email">
+        </div>
+        <button class="button button-primary button-full" type="submit">Validate</button>
+      </form>
+
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+      <button id="nextBtn" class="button button-dark button-full hidden" type="button">Next →</button>
+      <p class="tiny-note">Your information and tasks are saved locally in this browser.</p>
+    </section>
+  </main>
+</body>
+</html>
