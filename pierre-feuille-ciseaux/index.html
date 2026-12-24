@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Jeu Pierre–Feuille–Ciseaux en solo contre l’ordinateur ou à 2 joueurs sur le même écran, avec mode sombre, barre sonore Jukebox liée à YouTube, ambiances musicales intégrées, historique et animations CSS.">
+  <title>Pierre–Feuille–Ciseaux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Lien d'évitement pour la navigation au clavier -->
+  <a class="lien-evitement" href="#contenu-principal">Aller au jeu</a>
+
+  <!-- Conteneur des confettis de fin de partie -->
+  <div id="couche-confettis" class="couche-confettis" aria-hidden="true"></div>
+
+  <!-- ==================== EN-TÊTE ==================== -->
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <div class="marque">
+        <span class="marque-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.5" cy="6.5" r="2.5"></circle>
+            <circle cx="6.5" cy="17.5" r="2.5"></circle>
+            <path d="M20 4 8.5 15.5"></path>
+            <path d="M14.5 14.5 20 20"></path>
+            <path d="M8.5 8.5 12 12"></path>
+          </svg>
+        </span>
+        <span class="marque-nom">Pierre–Feuille–Ciseaux</span>
+      </div>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <ul class="liste-nav">
+          <li><a href="#section-jeu">Jouer</a></li>
+          <li><a href="#section-historique">Historique</a></li>
+          <li>
+            <button type="button" id="bouton-theme" class="bouton-theme" aria-pressed="false" aria-label="Activer le mode sombre" title="Changer de thème">
+              <span class="icone-theme" id="icone-theme-lune" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </span>
+              <span class="icone-theme est-masque" id="icone-theme-soleil" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+              </span>
+              <span id="texte-theme">Sombre</span>
+            </button>
+          </li>
+          <li><a class="lien-retour" href="../index.html">← Mes projets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main id="contenu-principal" class="conteneur">
+    <section class="section-intro" aria-labelledby="titre-principal">
+      <h1 id="titre-principal">Pierre, Feuille, Ciseaux</h1>
+      <p class="description">
+        Affrontez l’ordinateur ou défiez un ami sur le même écran, en musique
+        avec le jukebox intégré ou vos liens YouTube favoris.
+      </p>
+    </section>
+
+    <!-- Carte principale du jeu -->
+    <section class="section-jeu" id="section-jeu" aria-labelledby="titre-jeu">
+      <article class="carte-jeu" id="carte-jeu">
+        <h2 id="titre-jeu" class="visuellement-cache">Zone de jeu</h2>
+
+        <!-- Panneau de configuration : Adversaire + Objectif -->
+        <div class="ligne-reglages">
+          <div class="barre-segment" role="group" aria-label="Choix de l’adversaire">
+            <button type="button" class="bouton-segment est-actif" data-adversaire="ia" aria-pressed="true">
+              1 joueur vs IA
+            </button>
+            <button type="button" class="bouton-segment" data-adversaire="deux" aria-pressed="false">
+              2 joueurs (local)
+            </button>
+          </div>
+
+          <div class="barre-segment barre-objectif" role="group" aria-label="Objectif de points">
+            <button type="button" class="bouton-segment" data-objectif="2" aria-pressed="false">2 pts</button>
+            <button type="button" class="bouton-segment" data-objectif="3" aria-pressed="false">3 pts</button>
+            <button type="button" class="bouton-segment est-actif" data-objectif="5" aria-pressed="true">5 pts</button>
+            <button type="button" class="bouton-segment" data-objectif="libre" aria-pressed="false">Libre</button>
+          </div>
+        </div>
+
+        <!-- Champs prénoms (visibles uniquement en mode 2 joueurs) -->
+        <div id="panneau-noms" class="panneau-noms est-masque">
+          <div class="champ-nom">
+            <label for="nom-j1">Nom Joueur 1</label>
+            <input type="text" id="nom-j1" maxlength="16" value="Joueur 1" autocomplete="off">
+          </div>
+          <div class="champ-nom">
+            <label for="nom-j2">Nom Joueur 2</label>
+            <input type="text" id="nom-j2" maxlength="16" value="Joueur 2" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Tableau des scores -->
+        <div class="tableau-scores" aria-label="Tableau des scores">
+          <div class="colonne-score" id="bloc-score-j1">
+            <p class="etiquette-score" id="label-score-j1">Vous</p>
+            <p class="chiffre-score" id="score-j1">0</p>
+            <div class="rangee-points" id="points-j1" aria-hidden="true"></div>
+          </div>
+
+          <div class="colonne-milieu">
+            <p class="compteur-manches" id="compteur-manches">Manche 0</p>
+            <p class="compteur-egalites">Égalités : <strong id="score-egalites">0</strong></p>
+            <p class="objectif-texte" id="objectif-texte">Objectif : 5 pts</p>
+            <p class="badge-serie est-masque" id="badge-serie"></p>
+          </div>
+
+          <div class="colonne-score" id="bloc-score-j2">
+            <p class="etiquette-score" id="label-score-j2">Ordinateur</p>
+            <p class="chiffre-score" id="score-j2">0</p>
+            <div class="rangee-points" id="points-j2" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Indicateur de tour (mode 2 joueurs uniquement) -->
+        <div id="bandeau-tour" class="bandeau-tour est-masque" aria-live="polite">
+          <span class="pastille-tour" id="pastille-tour">Tour 1/2</span>
+          <span id="texte-tour">Au tour de <strong>Joueur 1</strong> — choix caché anti-triche</span>
+        </div>
+
+        <!-- Arène de duel -->
+        <div class="arene-duel" aria-label="Affrontement de la manche en cours">
+          <div class="camp-arene" id="camp-j1">
+            <div class="icone-arene" id="icone-duel-j1" aria-hidden="true">
+              <span class="symbole-attente">?</span>
+            </div>
+            <p class="nom-camp" id="camp-nom-j1">Votre choix</p>
+            <p class="label-choix-duel" id="label-duel-j1">En attente</p>
+          </div>
+
+          <span class="badge-vs" aria-hidden="true">VS</span>
+
+          <div class="camp-arene" id="camp-j2">
+            <div class="icone-arene" id="icone-duel-j2" aria-hidden="true">
+              <span class="symbole-attente">?</span>
+            </div>
+            <p class="nom-camp" id="camp-nom-j2">Ordinateur</p>
+            <p class="label-choix-duel" id="label-duel-j2">En attente</p>
+          </div>
+        </div>
+
+        <!-- Zone de résultat dynamique -->
+        <div class="bloc-resultat" id="bloc-resultat" aria-live="polite" aria-atomic="true">
+          <p class="libelle-resultat" id="libelle-resultat">Prêt à jouer</p>
+          <p class="message-resultat" id="message-resultat">
+            Choisissez pierre, feuille ou ciseaux pour lancer la première manche.
+          </p>
+          <p class="detail-resultat" id="detail-resultat"></p>
+        </div>
+
+        <!-- Boutons de choix -->
+        <div class="groupe-choix" role="group" aria-label="Choisissez votre coup">
+          <button type="button" class="bouton-choix" data-choix="pierre" aria-label="Choisir Pierre">
+            <span class="cadre-icone-choix" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="svg-remplissage" d="M16 44 12 31l10-14 17-4 13 10 2 15-10 11-18 2z"></path>
+                <path d="m22 17 11 11 19-5"></path>
+                <path d="m33 28-7 23"></path>
+                <path d="m33 28 11 21"></path>
+              </svg>
+            </span>
+            <span class="nom-choix">Pierre</span>
+            <span class="indice-touche" id="touche-pierre">Touche 1</span>
+          </button>
+
+          <button type="button" class="bouton-choix" data-choix="feuille" aria-label="Choisir Feuille">
+            <span class="cadre-icone-choix" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="svg-remplissage" d="M18 10h21l11 11v33H18z"></path>
+                <path d="M39 10v11h11"></path>
+                <line x1="25" y1="30" x2="43" y2="30"></line>
+                <line x1="25" y1="38" x2="43" y2="38"></line>
+                <line x1="25" y1="46" x2="36" y2="46"></line>
+              </svg>
+            </span>
+            <span class="nom-choix">Feuille</span>
+            <span class="indice-touche" id="touche-feuille">Touche 2</span>
+          </button>
+
+          <button type="button" class="bouton-choix" data-choix="ciseaux" aria-label="Choisir Ciseaux">
+            <span class="cadre-icone-choix" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="svg-remplissage" cx="20" cy="46" r="7.5"></circle>
+                <circle class="svg-remplissage" cx="44" cy="46" r="7.5"></circle>
+                <path d="M25.5 40.5 46 13"></path>
+                <path d="M38.5 40.5 18 13"></path>
+                <circle cx="32" cy="31.5" r="1.8" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <span class="nom-choix">Ciseaux</span>
+            <span class="indice-touche" id="touche-ciseaux">Touche 3</span>
+          </button>
+        </div>
+
+        <!-- Actions principales -->
+        <div class="ligne-actions">
+          <button type="button" id="bouton-reinitialiser" class="bouton bouton-principal">
+            Rejouer / Réinitialiser
+          </button>
+        </div>
+        <p class="aide-clavier" id="aide-clavier">
+          Raccourcis clavier : <strong>1</strong> Pierre, <strong>2</strong> Feuille, <strong>3</strong> Ciseaux, <strong>R</strong> Réinitialiser.
+        </p>
+      </article>
+    </section>
+
+    <!-- Historique des manches -->
+    <section class="section-historique" id="section-historique" aria-labelledby="titre-historique">
+      <div class="entete-historique">
+        <h2 id="titre-historique">Historique des manches</h2>
+        <span id="resume-historique" class="resume-historique">0 manche jouée</span>
+      </div>
+
+      <p id="historique-vide" class="historique-vide">
+        Aucune manche jouée pour le moment. Faites votre premier choix pour voir le détail du duel ici.
+      </p>
+      <ul id="liste-historique" class="liste-historique"></ul>
+    </section>
+  </main>
+
+  <!-- ==================== BARRE SONORE / JUKEBOX FLOTTANTE ==================== -->
+  <aside class="dock-sonore" id="dock-sonore" aria-label="Barre sonore et musique YouTube">
+    <!-- Tiroir extensible (reste monté pour que la vidéo YouTube continue de jouer même repliée) -->
+    <div class="tiroir-jukebox est-replie" id="tiroir-jukebox">
+      <div class="tiroir-entete">
+        <div class="onglets-audio" role="group" aria-label="Source audio">
+          <button type="button" class="onglet-audio est-actif" data-source="youtube" aria-pressed="true">
+            YouTube
+          </button>
+          <button type="button" class="onglet-audio" data-source="ambiance" aria-pressed="false">
+            Ambiance intégrée
+          </button>
+        </div>
+
+        <button type="button" id="bouton-fermer-tiroir" class="bouton-icone-petit" aria-label="Réduire le lecteur">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Onglet YouTube -->
+      <div id="panneau-youtube" class="panneau-source">
+        <form id="formulaire-youtube" class="formulaire-youtube" novalidate>
+          <div class="champs-yt">
+            <label class="visuellement-cache" for="input-youtube-url">Lien ou identifiant YouTube</label>
+            <input
+              type="text"
+              id="input-youtube-url"
+              placeholder="Collez un lien YouTube (vidéo ou playlist)…"
+              autocomplete="off">
+            <label class="visuellement-cache" for="input-youtube-titre">Titre personnalisé (optionnel)</label>
+            <input
+              type="text"
+              id="input-youtube-titre"
+              class="input-titre-yt"
+              maxlength="36"
+              placeholder="Nom (optionnel)"
+              autocomplete="off">
+          </div>
+          <button type="submit" class="bouton-yt-charger">Charger</button>
+        </form>
+
+        <p id="message-youtube" class="message-youtube" role="status" aria-live="polite"></p>
+
+        <!-- Raccourcis de recherche rapide vers YouTube -->
+        <div class="rangee-moods" aria-label="Idées musicales sur YouTube">
+          <span class="label-moods">Trouver un son :</span>
+          <a class="puce-mood" href="https://www.youtube.com/results?search_query=lofi+hip+hop+beats+no+copyright" target="_blank" rel="noopener noreferrer">Lo-Fi Chill ↗</a>
+          <a class="puce-mood" href="https://www.youtube.com/results?search_query=synthwave+instrumental+gaming" target="_blank" rel="noopener noreferrer">Synthwave Duel ↗</a>
+          <a class="puce-mood" href="https://www.youtube.com/results?search_query=electro+focus+instrumental" target="_blank" rel="noopener noreferrer">Électro Focus ↗</a>
+        </div>
+
+        <!-- Pistes sauvegardées par l'utilisateur -->
+        <div id="bloc-playlist-yt" class="bloc-playlist-yt est-masque">
+          <p class="sous-titre-yt">Vos pistes enregistrées</p>
+          <ul id="liste-playlist-yt" class="liste-playlist-yt"></ul>
+        </div>
+      </div>
+
+      <!-- Zone vidéo YouTube persistante (visible quand chargée et tiroir ouvert, sinon réduite hors écran pour continuer la lecture) -->
+      <div id="cadre-video-youtube" class="cadre-video-youtube est-vide">
+        <div id="zone-iframe-youtube" class="zone-iframe-youtube"></div>
+        <div class="barre-meta-yt">
+          <a id="lien-ouvrir-youtube" class="lien-ouvrir-yt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
+          <button type="button" id="bouton-arreter-youtube" class="bouton-texte-yt">Arrêter la vidéo</button>
+        </div>
+        <p class="note-yt">
+          Astuce : si un titre affiche une erreur d’intégration (notamment en ouverture locale <code>file://</code> ou blocage du créateur), utilisez « Ouvrir sur YouTube ↗ » ou l’onglet <strong>Ambiance intégrée</strong>.
+        </p>
+      </div>
+
+      <!-- Onglet Ambiance musicale intégrée (Web Audio API, 100 % hors ligne) -->
+      <div id="panneau-ambiance" class="panneau-source est-masque">
+        <p class="intro-ambiance">
+          Musique générée en direct dans votre navigateur (fonctionne même sans connexion et sans pub).
+        </p>
+        <div class="grille-ambiances" role="group" aria-label="Style d’ambiance sonore">
+          <button type="button" class="carte-ambiance est-actif" data-ambiance="lofi" aria-pressed="true">
+            <strong>Lo-Fi doux</strong>
+            <span>Accords chauds · 72 BPM</span>
+          </button>
+          <button type="button" class="carte-ambiance" data-ambiance="arcade" aria-pressed="false">
+            <strong>Pulse Arcade</strong>
+            <span>Arpèges rythmés · 108 BPM</span>
+          </button>
+          <button type="button" class="carte-ambiance" data-ambiance="zen" aria-pressed="false">
+            <strong>Zen minimal</strong>
+            <span>Nappe aérienne · 56 BPM</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre compacte toujours visible en bas -->
+    <div class="barre-jukebox">
+      <div class="jukebox-gauche">
+        <div class="vinyle-mini" id="vinyle-mini" aria-hidden="true">
+          <span class="vinyle-centre"></span>
+        </div>
+        <div class="egaliseur" id="egaliseur" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="infos-piste">
+          <p class="titre-piste" id="titre-piste-active">Jukebox prêt</p>
+          <p class="sous-titre-piste" id="statut-piste-active">YouTube ou ambiance intégrée</p>
+        </div>
+      </div>
+
+      <div class="jukebox-controles">
+        <button type="button" id="bouton-lecture-ambiance" class="bouton-rond" aria-pressed="false" aria-label="Lancer la musique d’ambiance intégrée" title="Lecture / Pause (Ambiance intégrée)">
+          <span id="icone-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M7 4.5v15l12-7.5z"></path>
+            </svg>
+          </span>
+          <span id="icone-pause" class="est-masque" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <rect x="6" y="4.5" width="4.5" height="15" rx="1"></rect>
+              <rect x="13.5" y="4.5" width="4.5" height="15" rx="1"></rect>
+            </svg>
+          </span>
+        </button>
+
+        <div class="groupe-volume">
+          <label class="visuellement-cache" for="slider-volume">Volume sonore</label>
+          <input type="range" id="slider-volume" min="0" max="100" value="45" title="Volume de l’ambiance et des bruitages">
+        </div>
+
+        <button type="button" id="bouton-sfx" class="bouton-pilule est-actif" aria-pressed="true" title="Activer ou couper les effets sonores du jeu">
+          SFX
+        </button>
+
+        <button type="button" id="bouton-ouvrir-jukebox" class="bouton-pilule bouton-yt-toggle" aria-expanded="false" aria-controls="tiroir-jukebox">
+          <span aria-hidden="true">♫</span> YouTube
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modèles SVG réutilisés proprement en JavaScript (sans innerHTML) -->
+  <template id="tpl-pierre">
+    <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="svg-remplissage" d="M16 44 12 31l10-14 17-4 13 10 2 15-10 11-18 2z"></path>
+      <path d="m22 17 11 11 19-5"></path>
+      <path d="m33 28-7 23"></path>
+      <path d="m33 28 11 21"></path>
+    </svg>
+  </template>
+
+  <template id="tpl-feuille">
+    <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="svg-remplissage" d="M18 10h21l11 11v33H18z"></path>
+      <path d="M39 10v11h11"></path>
+      <line x1="25" y1="30" x2="43" y2="30"></line>
+      <line x1="25" y1="38" x2="43" y2="38"></line>
+      <line x1="25" y1="46" x2="36" y2="46"></line>
+    </svg>
+  </template>
+
+  <template id="tpl-ciseaux">
+    <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle class="svg-remplissage" cx="20" cy="46" r="7.5"></circle>
+      <circle class="svg-remplissage" cx="44" cy="46" r="7.5"></circle>
+      <path d="M25.5 40.5 46 13"></path>
+      <path d="M38.5 40.5 18 13"></path>
+      <circle cx="32" cy="31.5" r="1.8" fill="currentColor" stroke="none"></circle>
+    </svg>
+  </template>
+
+  <template id="tpl-verrou">
+    <svg viewBox="0 0 64 64" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="16" y="29" width="32" height="24" rx="5"></rect>
+      <path d="M22 29v-7a10 10 0 0 1 20 0v7"></path>
+      <path d="m26 41 4 4 9-9"></path>
+    </svg>
+  </template>
+</body>
+</html>
