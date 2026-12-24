@@ -1,0 +1,585 @@
+/* =====================================================================
+   Convertisseur d'unités & de devises — Feuille de style (v2)
+   Thème minimaliste clair avec accent rouge bordeaux.
+   CSS pur (Flexbox, Grid, media queries) — aucun framework.
+   ===================================================================== */
+
+:root {
+  --fond: #f6f5f2;
+  --blanc: #ffffff;
+  --fond-doux: #f0ebe9;
+  --encre: #1f1b1c;
+  --texte-secondaire: #5b5254;
+  --bordure: #dfd6d7;
+  --accent: #7a1c2e;
+  --accent-fonce: #581220;
+  --accent-clair: #f6eaec;
+  --accent-bordure: #e1c4c9;
+  --succes-texte: #14532d;
+  --succes-fond: #e8f5ec;
+  --alerte-texte: #7c4a03;
+  --alerte-fond: #fdf4e3;
+  --erreur: #b42318;
+  --erreur-fond: #fdf3f2;
+  --rayon: 14px;
+  --rayon-petit: 9px;
+  --ombre: 0 10px 28px rgba(31, 27, 28, 0.06);
+  --transition: 0.22s ease;
+}
+
+/* ---------- Réinitialisation ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--encre);
+  background-color: var(--fond);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Utilitaires & accessibilité ---------- */
+.conteneur {
+  width: min(820px, 92%);
+  margin-inline: auto;
+}
+
+.est-masque {
+  display: none;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  background-color: var(--accent);
+  color: var(--blanc);
+  padding: 0.65rem 1rem;
+  border-radius: var(--rayon-petit);
+  font-weight: 600;
+}
+
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  background-color: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete-interne {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.65rem;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.marque-icone {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--accent);
+  color: var(--blanc);
+  font-size: 1rem;
+}
+
+.liste-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texte-secondaire);
+}
+
+.liste-nav a:hover {
+  color: var(--accent);
+}
+
+.lien-retour {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  color: var(--encre);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.lien-retour:hover {
+  background-color: var(--fond-doux);
+  border-color: var(--accent);
+}
+
+/* ---------- Introduction ---------- */
+.section-intro {
+  text-align: center;
+  padding: 2.6rem 0 1.65rem;
+}
+
+.section-intro h1 {
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.description {
+  max-width: 56ch;
+  margin-inline: auto;
+  color: var(--texte-secondaire);
+  font-size: 1rem;
+}
+
+/* ---------- Carte du convertisseur ---------- */
+.carte-convertisseur {
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  box-shadow: var(--ombre);
+}
+
+.barre-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.38rem;
+  background-color: var(--fond-doux);
+  border-radius: 11px;
+  margin-bottom: 1.6rem;
+}
+
+.bouton-categorie {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.58rem 0.45rem;
+  background-color: transparent;
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition),
+    box-shadow var(--transition);
+}
+
+.bouton-categorie:hover {
+  color: var(--encre);
+}
+
+.bouton-categorie.est-actif {
+  background-color: var(--blanc);
+  color: var(--accent);
+  box-shadow: 0 2px 6px rgba(31, 27, 28, 0.08);
+}
+
+/* ---------- Formulaire ---------- */
+.formulaire-conversion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.groupe-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.groupe-champ label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.groupe-champ input,
+.groupe-champ select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--fond);
+  border: 1.5px solid #d5cccd;
+  border-radius: var(--rayon-petit);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.groupe-champ input {
+  font-size: 1.18rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.groupe-champ input:focus,
+.groupe-champ select:focus {
+  border-color: var(--accent);
+  background-color: var(--blanc);
+  outline: none;
+}
+
+.groupe-champ input.champ-invalide {
+  border-color: var(--erreur);
+  background-color: var(--erreur-fond);
+}
+
+.message-erreur {
+  min-height: 1.2rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--erreur);
+}
+
+/* Ligne Unités + bouton Inverser */
+.grille-unites {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.bouton-inverser {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--bordure);
+  background-color: var(--blanc);
+  color: var(--accent);
+  font-size: 1.25rem;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition);
+}
+
+.bouton-inverser:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--blanc);
+}
+
+.icone-inverser {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.bouton-inverser.est-inverse .icone-inverser {
+  transform: rotate(180deg);
+}
+
+/* ---------- Résultat ---------- */
+.bloc-resultat {
+  background-color: var(--accent-clair);
+  border: 1px solid var(--accent-bordure);
+  border-radius: 12px;
+  padding: 1.35rem 1.25rem;
+  text-align: center;
+}
+
+.libelle-resultat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.valeur-resultat {
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-fonce);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.detail-formule {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Statut des taux de change ---------- */
+.statut-devises {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  font-size: 0.84rem;
+}
+
+.statut-devises-infos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  color: var(--texte-secondaire);
+}
+
+.badge-statut {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-en-direct {
+  background-color: var(--succes-fond);
+  color: var(--succes-texte);
+}
+
+.badge-local {
+  background-color: var(--alerte-fond);
+  color: var(--alerte-texte);
+}
+
+.bouton-actualiser {
+  border: 1px solid var(--accent-bordure);
+  background-color: var(--blanc);
+  color: var(--accent);
+  border-radius: 7px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.bouton-actualiser:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--blanc);
+}
+
+/* ---------- Boutons d'action ---------- */
+.ligne-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.bouton {
+  flex: 1 1 155px;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--rayon-petit);
+  border: 1.5px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color var(--transition), border-color var(--transition),
+    transform var(--transition);
+}
+
+.bouton:hover {
+  transform: translateY(-1px);
+}
+
+.bouton-principal {
+  background-color: var(--accent);
+  color: var(--blanc);
+}
+
+.bouton-principal:hover {
+  background-color: var(--accent-fonce);
+}
+
+.bouton-secondaire {
+  background-color: var(--blanc);
+  border-color: var(--bordure);
+  color: var(--encre);
+}
+
+.bouton-secondaire:hover {
+  background-color: var(--fond-doux);
+}
+
+.bouton-texte {
+  border: 0;
+  background-color: transparent;
+  color: var(--erreur);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feedback-copie {
+  min-height: 1.1rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--succes-texte);
+  text-align: center;
+}
+
+/* ---------- Historique ---------- */
+.section-historique {
+  margin: 2.2rem 0 3.5rem;
+}
+
+.entete-historique {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.entete-historique h2 {
+  font-size: 1.15rem;
+}
+
+.historique-vide {
+  color: var(--texte-secondaire);
+  font-size: 0.92rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--blanc);
+  border: 1px dashed var(--bordure);
+  border-radius: var(--rayon-petit);
+}
+
+.liste-historique {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.item-historique {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.78rem 1rem;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-categorie {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-clair);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive (tablette & mobile) ---------- */
+@media (max-width: 720px) {
+  .barre-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .barre-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grille-unites {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .bouton-inverser {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .statut-devises {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-historique {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .liste-nav {
+    gap: 0.75rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .entete-interne {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-intro {
+    padding-top: 2rem;
+  }
+}

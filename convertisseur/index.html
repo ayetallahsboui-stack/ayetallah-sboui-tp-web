@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convertisseur complet d’unités (longueur, masse, température, volume, surface, vitesse, temps, données, énergie, pression, angle) et de devises internationales avec taux actualisables en direct.">
+  <title>Convertisseur d’unités &amp; devises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Lien d'évitement pour la navigation au clavier -->
+  <a class="lien-evitement" href="#contenu-principal">Aller au convertisseur</a>
+
+  <!-- ==================== EN-TÊTE ==================== -->
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <div class="marque">
+        <span class="marque-icone" aria-hidden="true">⇄</span>
+        <span class="marque-nom">Convertisseur</span>
+      </div>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <ul class="liste-nav">
+          <li><a href="#section-convertisseur">Convertir</a></li>
+          <li><a href="#section-historique">Historique</a></li>
+          <li><a class="lien-retour" href="../index.html">← Mes projets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main id="contenu-principal" class="conteneur">
+    <section class="section-intro" aria-labelledby="titre-principal">
+      <h1 id="titre-principal">Convertisseur d’unités &amp; de devises</h1>
+      <p class="description">
+        Choisissez une catégorie parmi 12 domaines, saisissez une valeur et
+        obtenez une conversion instantanée, précise et lisible.
+      </p>
+    </section>
+
+    <!-- Carte principale du convertisseur -->
+    <section class="section-convertisseur" id="section-convertisseur" aria-labelledby="titre-outil">
+      <article class="carte-convertisseur">
+        <h2 id="titre-outil" class="visuellement-cache">Outil de conversion</h2>
+
+        <!-- Sélecteur de catégories (12 catégories en grille 4x3) -->
+        <div class="barre-categories" role="group" aria-label="Catégorie de conversion">
+          <button type="button" class="bouton-categorie est-actif" data-categorie="longueur" aria-pressed="true">Longueur</button>
+          <button type="button" class="bouton-categorie" data-categorie="masse" aria-pressed="false">Masse</button>
+          <button type="button" class="bouton-categorie" data-categorie="temperature" aria-pressed="false">Température</button>
+          <button type="button" class="bouton-categorie" data-categorie="devises" aria-pressed="false">Devises</button>
+          <button type="button" class="bouton-categorie" data-categorie="volume" aria-pressed="false">Volume</button>
+          <button type="button" class="bouton-categorie" data-categorie="surface" aria-pressed="false">Surface</button>
+          <button type="button" class="bouton-categorie" data-categorie="vitesse" aria-pressed="false">Vitesse</button>
+          <button type="button" class="bouton-categorie" data-categorie="temps" aria-pressed="false">Temps</button>
+          <button type="button" class="bouton-categorie" data-categorie="donnees" aria-pressed="false">Données</button>
+          <button type="button" class="bouton-categorie" data-categorie="energie" aria-pressed="false">Énergie</button>
+          <button type="button" class="bouton-categorie" data-categorie="pression" aria-pressed="false">Pression</button>
+          <button type="button" class="bouton-categorie" data-categorie="angle" aria-pressed="false">Angle</button>
+        </div>
+
+        <!-- Formulaire de conversion -->
+        <form id="formulaire-conversion" class="formulaire-conversion" novalidate>
+          <div class="groupe-champ">
+            <label for="valeur-entree">Valeur à convertir</label>
+            <input
+              type="text"
+              id="valeur-entree"
+              name="valeur"
+              inputmode="decimal"
+              autocomplete="off"
+              value="1"
+              placeholder="Ex. 12,5"
+              aria-describedby="message-erreur">
+            <p id="message-erreur" class="message-erreur" role="alert"></p>
+          </div>
+
+          <div class="grille-unites">
+            <div class="groupe-champ">
+              <label for="unite-depart">Unité de départ</label>
+              <select id="unite-depart" name="unite-depart">
+                <option value="m">Mètre (m)</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="bouton-inverser"
+              class="bouton-inverser"
+              title="Inverser les deux unités"
+              aria-label="Inverser l'unité de départ et l'unité d'arrivée">
+              <span class="icone-inverser" aria-hidden="true">⇄</span>
+            </button>
+
+            <div class="groupe-champ">
+              <label for="unite-arrivee">Unité d’arrivée</label>
+              <select id="unite-arrivee" name="unite-arrivee">
+                <option value="cm">Centimètre (cm)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Zone d'affichage dynamique du résultat -->
+          <div class="bloc-resultat" aria-live="polite" aria-atomic="true">
+            <p class="libelle-resultat">Résultat</p>
+            <p id="resultat-principal" class="valeur-resultat">—</p>
+            <p id="detail-formule" class="detail-formule"></p>
+          </div>
+
+          <!-- Barre de statut des taux de change (visible uniquement sur Devises) -->
+          <div id="statut-devises" class="statut-devises est-masque" aria-live="polite">
+            <div class="statut-devises-infos">
+              <span id="badge-statut-devises" class="badge-statut badge-local">Hors ligne</span>
+              <span id="texte-statut-devises" class="texte-statut-devises">
+                Taux de référence indicatifs (base 1 EUR = 1,08 USD).
+              </span>
+            </div>
+            <button type="button" id="bouton-actualiser-taux" class="bouton-actualiser">
+              ↻ Actualiser les taux
+            </button>
+          </div>
+
+          <!-- Actions secondaires -->
+          <div class="ligne-actions">
+            <button type="submit" id="bouton-enregistrer" class="bouton bouton-principal">Enregistrer</button>
+            <button type="button" id="bouton-copier" class="bouton bouton-secondaire">Copier le résultat</button>
+            <button type="button" id="bouton-reinitialiser" class="bouton bouton-secondaire">Réinitialiser</button>
+          </div>
+          <p id="feedback-copie" class="feedback-copie" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <!-- Historique compact sauvegardé dans localStorage -->
+    <section class="section-historique" id="section-historique" aria-labelledby="titre-historique">
+      <div class="entete-historique">
+        <h2 id="titre-historique">Dernières conversions enregistrées</h2>
+        <button type="button" id="bouton-vider-historique" class="bouton-texte est-masque">Effacer l’historique</button>
+      </div>
+
+      <p id="historique-vide" class="historique-vide">
+        Aucune conversion enregistrée pour le moment. Cliquez sur « Enregistrer » pour conserver un calcul.
+      </p>
+      <ul id="liste-historique" class="liste-historique"></ul>
+    </section>
+  </main>
+</body>
+</html>
